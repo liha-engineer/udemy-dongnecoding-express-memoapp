@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>  <!-- 회원가입 페이지 제목 -->
+  </head>
+  <body>
+    <h1>Register</h1>  <!-- 페이지 제목 -->
+    <% if (typeof error !== 'undefined') {%>
+      <p style = "color: red"><%= error %></p>
+    <%} %>
+
+    <!-- 회원가입 폼 -->
+    <form action="/users/register" method="post">  <!-- 회원가입 요청을 처리하는 POST 폼 -->
+      <label for="username">Username:</label>
+      <input type="text" id="username" name="username" required />  <!-- 사용자 이름 입력 필드 -->
+      <label for="password">Password:</label>
+      <input type="password" id="password" name="password" required />  <!-- 비밀번호 입력 필드 -->
+      <button type="submit">Register</button>  <!-- 회원가입 버튼 -->
+    </form>
+
+        <p> 로그인을 원하세요? <a href="/users/login">로그인</a></p>
+
+    <script>document.getElementById("username").addEventListener("input", hideError)
+
+    function hideError() {
+      document.querySelector("p").style.display = "none"
+    }
+    </script>
+  </body>
+</html>

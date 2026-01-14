@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MEMO</title> 
+  </head>
+  <body>
+    <h1>Memo List</h1> 
+    <form action="/memos" method="GET">
+        <input type ="text" name ="search" placeholder="Search memos here" />
+        <button type="submit">Search</button>
+    </form>
+
+    <ul>
+        <% memos.forEach((memo) => { %>
+        <li>
+            <h2><%= memo.title %></h2>
+            <p><%= memo.content %></p>
+            <a href="/memos/edit/<%= memo.id %>">Edit</a>
+            <form action="/memos/delete/<%= memo.id %>" method="POST" style="display: inline"><button type="submit">Delete</button>
+            </form>
+        </li>
+        <% }) %>
+    </ul>
+
+    <a href="/memos/add">Add New Memo</a>
+
+    <%= authError %>
+    <% if (authError) { %>
+      <script>
+        alert("You don't have permission to perform this action.")
+        window.history.replaceState(
+          null,
+          null,
+          window.location.pathname
+        )
+      </script>
+    <% } %>
+  </body>
+</html>
